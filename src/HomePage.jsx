@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Icon from './components/Icon.jsx'
 import MatchCard from './components/MatchCard.jsx'
 import SectionHeading from './components/SectionHeading.jsx'
@@ -8,6 +8,7 @@ import { competitions, esportsTournaments, fixtures, liveMatches, recentResults,
 import './App.css'
 
 function HomePage({ query, setQuery }) {
+  const navigate = useNavigate()
   const [activeSport, setActiveSport] = useState('All Sports')
   const [following, setFollowing] = useState([])
 
@@ -29,6 +30,14 @@ function HomePage({ query, setQuery }) {
   const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
   const handleSportSelect = (sport) => {
+    if (sport === 'Football') {
+      navigate('/sports/football')
+      return
+    }
+    if (sport === 'F1') {
+      navigate('/sports/formula-1')
+      return
+    }
     setActiveSport(sport)
     if (sport !== 'Esports') document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }

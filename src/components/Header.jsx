@@ -22,7 +22,6 @@ function Header({ theme, onToggleTheme, query, onQueryChange, mobileMenuOpen, on
       <button type="button" className="icon-button search-toggle" aria-label={searchOpen ? 'Close search' : 'Open search'} onClick={() => setSearchOpen((open) => !open)}><Icon name={searchOpen ? 'close' : 'search'} size={19} /></button>
       <div className="notification-wrap"><button type="button" className={`icon-button notification-button ${notificationsOpen ? 'is-active' : ''}`} aria-label="Demo notifications" aria-expanded={notificationsOpen} onClick={onToggleNotifications}><Icon name="bell" size={19} /><span className="notification-dot" /></button>{notificationsOpen && <div className="notification-popover"><strong>You’re all caught up</strong><p>Notifications will be available in a future ATHLIVO update.</p><span className="popover-demo">DEMO EXPERIENCE</span></div>}</div>
       <button type="button" className="icon-button theme-toggle" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={onToggleTheme}><Icon name={theme === 'light' ? 'moon' : 'sun'} size={19} /></button>
-      <span className="profile-avatar" aria-label="Guest profile">G</span>
       <button type="button" className="icon-button menu-toggle" aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileMenuOpen} onClick={onToggleMenu}><Icon name={mobileMenuOpen ? 'close' : 'menu'} size={21} /></button>
     </div>
   </div></header>

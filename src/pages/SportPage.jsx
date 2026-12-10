@@ -3,6 +3,7 @@ import { competitions as allCompetitions, esportsTournaments } from '../data/spo
 import { getSportPage, matchesForSport, teams as allTeams } from '../data/pageData.js'
 import { CompetitionCards, DemoNotice, PageIntro, PageTabs, RouteMatchGrid, RouteSection, SportLinks, TeamCards } from '../components/PageComponents.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
+import F1SportPage from './F1SportPage.jsx'
 
 const sectionTabs = [
   { id: 'overview', label: 'Overview' }, { id: 'sport-live', label: 'Live' }, { id: 'sport-fixtures', label: 'Fixtures' },
@@ -17,6 +18,7 @@ function SportPage({ query = '' }) {
   const { sportSlug } = useParams()
   const sport = getSportPage(sportSlug)
   if (!sport) return <NotFoundPage />
+  if (sport.name === 'Formula 1') return <F1SportPage query={query} />
   const data = matchesForSport(sport)
   const tournaments = sport.name === 'Esports' ? esportsTournaments.map((event, index) => ({
     id: event.id,

@@ -5,7 +5,7 @@ export const sportPages = [
   { name: 'Cricket', slug: 'cricket', description: 'Follow demo fixtures and results across every format of cricket.', competition: 'Premier T20' },
   { name: 'Basketball', slug: 'basketball', description: 'Track the demo schedule, scores and teams across basketball.', competition: 'Pro League' },
   { name: 'Tennis', slug: 'tennis', description: 'Explore the demo tour, match draws and player profiles.', competition: 'Grand Slam Series' },
-  { name: 'Formula 1', slug: 'formula-1', dataSport: 'F1', description: 'A demo view of the Formula 1 race weekend and standings.', competition: 'Grand Prix' },
+  { name: 'Formula 1', slug: 'formula-1', dataSport: 'F1', description: 'Explore real Formula 1 schedules, completed race results and championship standings.', competition: 'Grand Prix' },
   { name: 'Badminton', slug: 'badminton', description: 'Follow demo tour fixtures, results and player profiles.', competition: 'World Tour' },
   { name: 'Esports', slug: 'esports', description: 'Explore demo tournaments, teams and competitive gaming events.', competition: 'Champions Circuit' },
 ]
@@ -22,6 +22,7 @@ const teamRows = [
 
 export const teams = teamRows.map(([sport, name, short, tone]) => ({
   id: slugify(name), sport, name, short, tone, label: 'DEMO TEAM',
+  source: 'ATHLIVO local demo', dataMode: 'demo', fetchedAt: null, providerUpdatedAt: null, isDemo: true,
 }))
 
 export function slugify(value) {

@@ -8,9 +8,14 @@ export default defineConfig({
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const requestUrl = new URL(req.url || '/', 'http://localhost')
-        if (requestUrl.pathname !== '/api/f1') return next()
+        const handlers = {
+          '/api/f1': './netlify/functions/f1.mjs',
+          '/api/football': './netlify/functions/football.mjs',
+        }
+        const handlerPath = handlers[requestUrl.pathname]
+        if (!handlerPath) return next()
         try {
-          const { default: handler } = await import('./netlify/functions/f1.mjs')
+          const { default: handler } = await import(handlerPath)
           const response = await handler(new Request(requestUrl, { method: req.method || 'GET' }))
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
@@ -18,7 +23,7 @@ export default defineConfig({
         } catch {
           res.statusCode = 500
           res.setHeader('content-type', 'application/json; charset=utf-8')
-          res.end(JSON.stringify({ status: 'error', message: 'Local F1 function failed.' }))
+          res.end(JSON.stringify({ status: 'error', message: 'Local sports function failed.' }))
         }
       })
     },

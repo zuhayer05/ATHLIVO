@@ -3,6 +3,19 @@
 .f1-data-notice { margin: 18px 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--mint); border-radius: 10px; background: var(--card); }
 .f1-data-notice > span, .f1-race-round { color: var(--mint); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
 .f1-data-notice p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.football-select-label { display: flex; flex-direction: column; gap: 7px; max-width: 340px; color: var(--muted); font-size: 10px; font-weight: 750; }
+.football-select-label select { min-height: 40px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); background: var(--page); font: inherit; }
+.football-season-note { margin: 12px 0 0; color: var(--muted-2); font-size: 10px; }
+.football-source { margin-top: 0; }
+.football-match-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.football-match-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.football-match-meta, .football-match-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted-2); font-size: 9px; }
+.football-match-meta strong { color: var(--mint-ink); font-size: 8px; letter-spacing: .06em; }
+.football-match-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 18px 0; color: var(--heading); }
+.football-match-score span:last-child { text-align: right; }
+.football-match-score strong { white-space: nowrap; font-size: 17px; font-variant-numeric: tabular-nums; }
+.football-match-footer { padding-top: 9px; border-top: 1px solid var(--line); }
+.football-real-label { color: var(--mint-ink); font-weight: 800; letter-spacing: .04em; }
 .f1-state { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--card); font-size: 12px; }
 .f1-state-error { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--heading); border-color: #e57878; }
 .f1-state-error button { border: 1px solid var(--line); border-radius: 7px; padding: 7px 12px; color: var(--heading); background: var(--card); cursor: pointer; }
@@ -143,6 +156,7 @@
   .page-tabs, .score-tabs { margin-top: 13px; }
   .route-section { padding-top: 30px; }
   .f1-race-grid { grid-template-columns: 1fr; }
+  .football-match-list { grid-template-columns: 1fr; }
   .f1-result-card { grid-template-columns: 1fr; gap: 12px; }
   .f1-state-error { align-items: flex-start; }
   .team-directory { grid-template-columns: repeat(2,minmax(0,1fr)); }
